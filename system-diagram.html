@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cooling Tower System Diagram - UP76002</title>
+  <link href="https://cdn.tailwindcss.com" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+    body {
+      background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: auto;
+      min-height: 100vh;
+    }
+
+    @keyframes gradient {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    @keyframes wiggle {
+
+      0%,
+      7% {
+        transform: rotateZ(0);
+      }
+
+      15% {
+        transform: rotateZ(-15deg);
+      }
+
+      20% {
+        transform: rotateZ(10deg);
+      }
+
+      25% {
+        transform: rotateZ(-10deg);
+      }
+
+      30% {
+        transform: rotateZ(6deg);
+      }
+
+      35% {
+        transform: rotateZ(-4deg);
+      }
+
+      40%,
+      100% {
+        transform: rotateZ(0);
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes glow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 5px currentColor;
+      }
+
+      50% {
+        box-shadow: 0 0 20px currentColor, 0 0 30px currentColor;
+      }
+    }
+
+    .table-glow {
+      animation: glow 2s ease-in-out infinite;
+    }
+
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: linear-gradient(to right, #f1f5f9, #e2e8f0);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(to bottom, #3b82f6, #1d4ed8);
+      border-radius: 6px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(to bottom, #2563eb, #1e40af);
+    }
+
+    /* Cooling Tower */
+    .cooling-tower {
+      position: relative;
+      width: 160px;
+      display: inline-block;
+    }
+
+    .tower-fan {
+      width: 55px;
+      height: 35px;
+      background: linear-gradient(145deg, #fff, #e5e7eb);
+      border: 3px solid #1f2937;
+      border-radius: 50% 50% 0 0;
+      position: relative;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .fan-blades {
+      width: 35px;
+      height: 35px;
+      animation: rotate 2s linear infinite;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .tower-body {
+      width: 100%;
+      height: 140px;
+      background: repeating-linear-gradient(45deg,
+          #cbd5e1,
+          #cbd5e1 8px,
+          #94a3b8 8px,
+          #94a3b8 16px);
+      border: 3px solid #1f2937;
+      border-top: none;
+      clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+      position: relative;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .water-basin {
+      width: 85%;
+      height: 35px;
+      background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 50%, #2563eb 100%);
+      border: 3px solid #1e40af;
+      margin: 8px auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow:
+        inset 0 3px 10px rgba(0, 0, 0, 0.3),
+        0 4px 15px rgba(59, 130, 246, 0.5);
+    }
+
+    .water-shimmer {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      to {
+        left: 100%;
+      }
+    }
+
+    /* Pump */
+    .pump {
+      width: 70px;
+      height: 70px;
+      border: 4px solid #1f2937;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #e5e7eb, #9ca3af, #6b7280);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.4),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .pump:hover {
+      transform: scale(1.05);
+      box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.5),
+        inset 0 2px 4px rgba(255, 255, 255, 0.3);
+    }
+
+    .pump-arrow {
+      font-size: 36px;
+      font-weight: bold;
+      color: #1f2937;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .pump.running .pump-arrow {
+      color: #22c55e;
+      filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.6));
+      animation: pulsePump 2s ease-in-out infinite;
+    }
+
+    @keyframes pulsePump {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    /* Tank */
+    .tank {
+      width: 220px;
+      height: 180px;
+      border: 4px solid #1f2937;
+      background: linear-gradient(145deg, #f3f4f6, #d1d5db, #9ca3af);
+      position: relative;
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.4),
+        inset 0 3px 6px rgba(255, 255, 255, 0.3),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .tank-water {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: linear-gradient(180deg, #fca5a5 0%, #ef4444 50%, #dc2626 100%);
+      border-top: 3px solid #991b1b;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        inset 0 3px 10px rgba(0, 0, 0, 0.3),
+        0 -5px 20px rgba(239, 68, 68, 0.4);
+    }
+
+    .tank-water.cold {
+      background: linear-gradient(180deg, #93c5fd 0%, #60a5fa 50%, #3b82f6 100%);
+      border-top: 3px solid #1e40af;
+      box-shadow:
+        inset 0 3px 10px rgba(0, 0, 0, 0.3),
+        0 -5px 20px rgba(59, 130, 246, 0.4);
+    }
+
+    /* Pipe */
+    .pipe-h {
+      height: 24px;
+      background: linear-gradient(180deg, #cbd5e1 0%, #94a3b8 50%, #64748b 100%);
+      border: 3px solid #1f2937;
+      position: relative;
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.3),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+      border-radius: 4px;
+    }
+
+    .pipe-v {
+      width: 24px;
+      background: linear-gradient(90deg, #cbd5e1 0%, #94a3b8 50%, #64748b 100%);
+      border: 3px solid #1f2937;
+      position: relative;
+      box-shadow:
+        4px 0 12px rgba(0, 0, 0, 0.3),
+        inset 2px 0 4px rgba(255, 255, 255, 0.2),
+        inset -2px 0 4px rgba(0, 0, 0, 0.2);
+      border-radius: 4px;
+    }
+
+    .pipe-red {
+      background: linear-gradient(180deg, #fca5a5 0%, #f87171 50%, #ef4444 100%);
+      border-color: #991b1b;
+      box-shadow:
+        0 4px 12px rgba(239, 68, 68, 0.4),
+        inset 0 2px 4px rgba(255, 255, 255, 0.3),
+        0 0 20px rgba(239, 68, 68, 0.3);
+    }
+
+    .pipe-blue {
+      background: linear-gradient(180deg, #93c5fd 0%, #60a5fa 50%, #3b82f6 100%);
+      border-color: #1e40af;
+      box-shadow:
+        0 4px 12px rgba(59, 130, 246, 0.4),
+        inset 0 2px 4px rgba(255, 255, 255, 0.3),
+        0 0 20px rgba(59, 130, 246, 0.3);
+    }
+
+    /* Heat Exchanger */
+    .heat-exchanger {
+      width: 85px;
+      height: 85px;
+      border: 4px solid #1f2937;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f3f4f6, #e5e7eb, #9ca3af);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.4),
+        inset 0 2px 4px rgba(255, 255, 255, 0.3),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .heat-exchanger:hover {
+      transform: scale(1.05);
+      box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.5),
+        inset 0 2px 4px rgba(255, 255, 255, 0.4);
+    }
+
+    .heat-exchanger::before {
+      content: '>';
+      font-size: 48px;
+      font-weight: bold;
+      color: #1f2937;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Sensor Box */
+    .sensor {
+      width: 28px;
+      height: 28px;
+      border: 3px solid #1f2937;
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 11px;
+      border-radius: 4px;
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.4),
+        inset 0 1px 2px rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .sensor:hover {
+      transform: scale(1.15);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .sensor-temp {
+      background: linear-gradient(145deg, #60a5fa, #3b82f6);
+      color: white;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .sensor-activity {
+      background: linear-gradient(145deg, #fb923c, #f97316);
+      color: white;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .sensor-speed {
+      background: linear-gradient(145deg, #ef4444, #dc2626);
+      color: white;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .sensor-pressure {
+      background: linear-gradient(145deg, #a78bfa, #8b5cf6);
+      color: white;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .sensor-flow {
+      background: linear-gradient(145deg, #86efac, #4ade80);
+      color: #1f2937;
+      font-weight: 900;
+    }
+
+    .sensor-conductivity {
+      background: linear-gradient(145deg, #94a3b8, #64748b);
+      color: white;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .sensor-humidity {
+      background: linear-gradient(145deg, #fbbf24, #f59e0b);
+      color: #1f2937;
+      font-weight: 900;
+    }
+
+    .sensor-power {
+      background: linear-gradient(145deg, #1f2937, #0f172a);
+      color: white;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Motor Indicator */
+    .motor-box {
+      width: 45px;
+      height: 32px;
+      background: linear-gradient(145deg, #fff, #e5e7eb);
+      border: 3px solid #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      position: absolute;
+      top: -15px;
+      border-radius: 6px;
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.4),
+        inset 0 1px 2px rgba(255, 255, 255, 0.5);
+      color: #1f2937;
+    }
+
+    .motor-box.running {
+      background: linear-gradient(145deg, #22c55e, #16a34a);
+      color: #fff;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      animation: pulseMotor 1.5s ease-in-out infinite;
+      box-shadow:
+        0 4px 15px rgba(34, 197, 94, 0.6),
+        0 0 20px rgba(34, 197, 94, 0.4),
+        inset 0 1px 2px rgba(255, 255, 255, 0.3);
+    }
+
+    @keyframes pulseMotor {
+
+      0%,
+      100% {
+        opacity: 1;
+        box-shadow:
+          0 4px 15px rgba(34, 197, 94, 0.6),
+          0 0 20px rgba(34, 197, 94, 0.4);
+      }
+
+      50% {
+        opacity: 0.85;
+        box-shadow:
+          0 4px 20px rgba(34, 197, 94, 0.8),
+          0 0 30px rgba(34, 197, 94, 0.6);
+      }
+    }
+
+    /* Environmental */
+    .environmental {
+      position: relative;
+    }
+
+    .cloud {
+      width: 140px;
+      height: 70px;
+      background: linear-gradient(145deg, #e0e7ff, #c7d2fe);
+      border-radius: 50px;
+      position: relative;
+      border: 3px solid #6366f1;
+      box-shadow:
+        0 6px 20px rgba(99, 102, 241, 0.3),
+        inset 0 2px 4px rgba(255, 255, 255, 0.5);
+    }
+
+    .cloud::before {
+      content: '☀️';
+      font-size: 45px;
+      position: absolute;
+      top: -28px;
+      right: -18px;
+      filter: drop-shadow(0 4px 8px rgba(251, 191, 36, 0.5));
+      animation: sunGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes sunGlow {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: rgba(59, 130, 246, 0.05);
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .legend-item:hover {
+      background: rgba(59, 130, 246, 0.15);
+      transform: translateX(5px);
+    }
+
+    .legend-box {
+      width: 35px;
+      height: 24px;
+      border: 3px solid #1f2937;
+      border-radius: 4px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .arrow-flow {
+      position: absolute;
+      font-size: 20px;
+      color: #333;
+      animation: moveArrow 1s infinite;
+    }
+
+    @keyframes moveArrow {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      50% {
+        transform: translateX(5px);
+      }
+    }
+  </style>
+</head>
+
+<body class="p-6">
+
+  <div
+    class="bg-gradient-to-br from-white/95 via-sky-50/95 to-white/95 backdrop-blur-xl rounded-3xl shadow-2xl p-8 mx-auto border-2 border-sky-300"
+    style="max-width: 98vw;">
+
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <div class="relative">
+        <h1
+          class="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 mb-6 tracking-tight">
+          <span class="relative">
+            Cooling Tower System
+            <span
+              class="absolute -inset-1 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg blur opacity-30"></span>
+          </span>
+        </h1>
+      </div>
+      <div class="bg-white/20 backdrop-blur-sm rounded-2xl px-8 py-4 inline-block border border-white/30 shadow-xl">
+        <p class="text-2xl font-bold text-white drop-shadow-lg">
+          🏭 Smart Management Dashboard - Station UP76002
+        </p>
+      </div>
+    </div>
+
+    <!-- Main System Diagram -->
+    <div
+      class="relative bg-gradient-to-br from-sky-100/80 to-blue-50/80 backdrop-blur-sm p-12 rounded-2xl border-4 border-blue-300/50"
+      style="min-height: 800px; box-shadow: 0 0 60px rgba(59, 130, 246, 0.15), inset 0 0 100px rgba(224, 242, 254, 0.3);">
+
+      <!-- Title -->
+      <div class="text-center mb-8">
+        <h2 class="text-4xl font-bold text-white drop-shadow-lg tracking-wide">
+          ✨ Advanced Cooling Towers with Smart Controls ✨
+        </h2>
+      </div>
+
+      <!-- Top Row: Cooling Towers -->
+      <div class="flex justify-center items-start gap-12 mb-20">
+
+        <!-- CT1 -->
+        <div class="cooling-tower">
+          <div class="text-center font-bold text-xl mb-2 text-gray-800"
+            style="text-shadow: 0 1px 2px rgba(255,255,255,0.8);">
+            CT 1</div>
+          <div class="motor-box running" style="left: 50%; transform: translateX(-50%);">M</div>
+          <div class="tower-fan">
+            <div class="fan-blades">⚙️</div>
+          </div>
+          <!-- Sensors on tower -->
+          <div class="sensor sensor-activity" style="top: 50px; left: -15px;">A</div>
+          <div class="sensor sensor-power" style="top: 50px; right: -15px;">P</div>
+
+          <div class="tower-body">
+            <div class="water-basin">
+              <div class="water-shimmer"></div>
+            </div>
+          </div>
+          <!-- Temperature sensor at bottom -->
+          <div class="sensor sensor-temp" style="bottom: -15px; left: 50%; transform: translateX(-50%);">T</div>
+        </div>
+
+        <!-- CT2 -->
+        <div class="cooling-tower">
+          <div class="text-center font-bold text-xl mb-2 text-gray-800"
+            style="text-shadow: 0 1px 2px rgba(255,255,255,0.8);">
+            CT 2</div>
+          <div class="motor-box running" style="left: 50%; transform: translateX(-50%);">M</div>
+          <div class="tower-fan">
+            <div class="fan-blades">⚙️</div>
+          </div>
+          <div class="sensor sensor-activity" style="top: 50px; left: -15px;">A</div>
+          <div class="sensor sensor-power" style="top: 50px; right: -15px;">P</div>
+
+          <div class="tower-body">
+            <div class="water-basin">
+              <div class="water-shimmer"></div>
+            </div>
+          </div>
+          <div class="sensor sensor-temp" style="bottom: -15px; left: 50%; transform: translateX(-50%);">T</div>
+        </div>
+
+        <!-- CT3 -->
+        <div class="cooling-tower">
+          <div class="text-center font-bold text-xl mb-2 text-gray-800"
+            style="text-shadow: 0 1px 2px rgba(255,255,255,0.8);">
+            CT 3</div>
+          <div class="motor-box running" style="left: 50%; transform: translateX(-50%);">M</div>
+          <div class="tower-fan">
+            <div class="fan-blades">⚙️</div>
+          </div>
+          <div class="sensor sensor-activity" style="top: 50px; left: -15px;">A</div>
+          <div class="sensor sensor-power" style="top: 50px; right: -15px;">P</div>
+
+          <div class="tower-body">
+            <div class="water-basin">
+              <div class="water-shimmer"></div>
+            </div>
+          </div>
+          <div class="sensor sensor-temp" style="bottom: -15px; left: 50%; transform: translateX(-50%);">T</div>
+        </div>
+
+        <!-- CT4 -->
+        <div class="cooling-tower">
+          <div class="text-center font-bold text-xl mb-2 text-gray-800"
+            style="text-shadow: 0 1px 2px rgba(255,255,255,0.8);">
+            CT 4</div>
+          <div class="motor-box running" style="left: 50%; transform: translateX(-50%);">M</div>
+          <div class="tower-fan">
+            <div class="fan-blades">⚙️</div>
+          </div>
+          <div class="sensor sensor-activity" style="top: 50px; left: -15px;">A</div>
+          <div class="sensor sensor-power" style="top: 50px; right: -15px;">P</div>
+
+          <div class="tower-body">
+            <div class="water-basin">
+              <div class="water-shimmer"></div>
+            </div>
+          </div>
+          <div class="sensor sensor-temp" style="bottom: -15px; left: 50%; transform: translateX(-50%);">T</div>
+        </div>
+
+        <!-- CT5 -->
+        <div class="cooling-tower">
+          <div class="text-center font-bold text-xl mb-2 text-gray-800"
+            style="text-shadow: 0 1px 2px rgba(255,255,255,0.8);">
+            CT 5</div>
+          <div class="motor-box running" style="left: 50%; transform: translateX(-50%);">M</div>
+          <div class="tower-fan">
+            <div class="fan-blades">⚙️</div>
+          </div>
+          <div class="sensor sensor-activity" style="top: 50px; left: -15px;">A</div>
+          <div class="sensor sensor-power" style="top: 50px; right: -15px;">P</div>
+
+          <div class="tower-body">
+            <div class="water-basin">
+              <div class="water-shimmer"></div>
+            </div>
+          </div>
+          <div class="sensor sensor-temp" style="bottom: -15px; left: 50%; transform: translateX(-50%);">T</div>
+        </div>
+
+        <!-- CT6 -->
+        <div class="cooling-tower">
+          <div class="text-center font-bold text-xl mb-2 text-gray-800"
+            style="text-shadow: 0 1px 2px rgba(255,255,255,0.8);">
+            CT 6</div>
+          <div class="motor-box running" style="left: 50%; transform: translateX(-50%);">M</div>
+          <div class="tower-fan">
+            <div class="fan-blades">⚙️</div>
+          </div>
+          <div class="sensor sensor-activity" style="top: 50px; left: -15px;">A</div>
+          <div class="sensor sensor-power" style="top: 50px; right: -15px;">P</div>
+
+          <div class="tower-body">
+            <div class="water-basin">
+              <div class="water-shimmer"></div>
+            </div>
+          </div>
+          <div class="sensor sensor-temp" style="bottom: -15px; left: 50%; transform: translateX(-50%);">T</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Management & Maintenance Tables -->
+    <div class="mt-12 space-y-12">
+
+      <!-- Cooling Towers Management Table -->
+      <div
+        class="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden border border-white/20 relative table-glow">
+        <div
+          class="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-cyan-500/10 rounded-3xl animate-pulse">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-purple-500/5 to-cyan-500/5 rounded-3xl">
+        </div>
+        <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 px-8 py-6 relative">
+          <div class="absolute inset-0 bg-black/10 rounded-t-3xl"></div>
+          <h3 class="text-3xl font-bold text-white text-center relative z-10 tracking-wide">
+            🏗️ ตารางจัดการหอหล่อเย็น (Cooling Towers)
+          </h3>
+          <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-yellow-400 via-red-500 to-pink-500"></div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+              <tr>
+                <th
+                  class="px-6 py-4 text-left text-xs font-bold text-gray-800 uppercase tracking-widest relative z-10 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  รหัสหอหล่อเย็น</th>
+                <th
+                  class="px-6 py-4 text-left text-xs font-bold text-gray-800 uppercase tracking-widest relative z-10 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  สถานะ</th>
+                <th
+                  class="px-6 py-4 text-left text-xs font-bold text-gray-800 uppercase tracking-widest relative z-10 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  โหมด</th>
+                <th
+                  class="px-6 py-4 text-left text-xs font-bold text-gray-800 uppercase tracking-widest relative z-10 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  อุณหภูมิ (°C)
+                </th>
+                <th
+                  class="px-6 py-4 text-left text-xs font-bold text-gray-800 uppercase tracking-widest relative z-10 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  กำลังไฟ (kW)
+                </th>
+                <th
+                  class="px-6 py-4 text-left text-xs font-bold text-gray-800 uppercase tracking-widest relative z-10 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  บำรุงรักษาล่าสุด</th>
+                <th
+                  class="px-6 py-4 text-left text-xs font-bold text-gray-800 uppercase tracking-widest relative z-10 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  บำรุงรักษาครั้งถัดไป</th>
+                <th
+                  class="px-6 py-4 text-left text-xs font-bold text-gray-800 uppercase tracking-widest relative z-10 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  หมายเหตุ</th>
+                <th
+                  class="px-6 py-4 text-center text-xs font-bold text-gray-800 uppercase tracking-widest relative z-10 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  การจัดการ
+                </th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+              <tr class="hover:bg-blue-50 transition-colors duration-200">
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">CT 1</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span
+                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                    ทำงาน
+                  </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">AUTO</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">28.5</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">45.2</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">15/11/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">15/12/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">ปกติ</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <div class="flex items-center justify-center gap-2">
+                    <button
+                      class="text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ดูรายละเอียด">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-yellow-600 hover:text-yellow-900 bg-yellow-50 hover:bg-yellow-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="แก้ไข">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ลบ">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-blue-50 transition-colors duration-200">
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">CT 2</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span
+                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                    ทำงาน
+                  </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">AUTO</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">29.1</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">46.8</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">15/11/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">15/12/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">ปกติ</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <div class="flex items-center justify-center gap-2">
+                    <button
+                      class="text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ดูรายละเอียด">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-yellow-600 hover:text-yellow-900 bg-yellow-50 hover:bg-yellow-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="แก้ไข">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ลบ">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-blue-50 transition-colors duration-200">
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">CT 3</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span
+                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                    ทำงาน
+                  </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">AUTO</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">27.8</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">44.5</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">15/11/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">15/12/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">ปกติ</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <div class="flex items-center justify-center gap-2">
+                    <button
+                      class="text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ดูรายละเอียด">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-yellow-600 hover:text-yellow-900 bg-yellow-50 hover:bg-yellow-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="แก้ไข">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ลบ">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-blue-50 transition-colors duration-200">
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">CT 4</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span
+                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                    ทำงาน
+                  </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">AUTO</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">28.9</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">47.1</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">15/11/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">15/12/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">ปกติ</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <div class="flex items-center justify-center gap-2">
+                    <button
+                      class="text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ดูรายละเอียด">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-yellow-600 hover:text-yellow-900 bg-yellow-50 hover:bg-yellow-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="แก้ไข">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ลบ">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-blue-50 transition-colors duration-200">
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">CT 5</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span
+                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                    ทำงาน
+                  </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">AUTO</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">28.2</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">45.7</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">15/11/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">15/12/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">ปกติ</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <div class="flex items-center justify-center gap-2">
+                    <button
+                      class="text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ดูรายละเอียด">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-yellow-600 hover:text-yellow-900 bg-yellow-50 hover:bg-yellow-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="แก้ไข">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ลบ">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-blue-50 transition-colors duration-200">
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">CT 6</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span
+                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                    ทำงาน
+                  </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">AUTO</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">29.3</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">48.2</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">15/11/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">15/12/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">ปกติ</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <div class="flex items-center justify-center gap-2">
+                    <button
+                      class="text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ดูรายละเอียด">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-yellow-600 hover:text-yellow-900 bg-yellow-50 hover:bg-yellow-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="แก้ไข">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ลบ">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pumps Management Table -->
+      <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+        <div class="bg-gradient-to-r from-blue-600 to-cyan-600 px-6 py-4">
+          <h3 class="text-2xl font-bold text-white text-center">
+            ตารางจัดการปั้มน้ำเย็น (Cold Water Pumps)
+          </h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">รหัสปั้ม</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">สถานะ</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">โหมด</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">ความเร็ว
+                  (RPM)</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">กำลังไฟ (kW)
+                </th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                  บำรุงรักษาล่าสุด</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                  บำรุงรักษาครั้งถัดไป</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">หมายเหตุ</th>
+                <th class="px-6 py-3 text-center text-xs font-medium text-gray-700 uppercase tracking-wider">การจัดการ
+                </th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+              <tr class="hover:bg-blue-50 transition-colors duration-200">
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">Pump 1</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span
+                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                    ทำงาน
+                  </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">AUTO</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">1450</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">37.5</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">10/11/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">10/12/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">ปกติ</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <div class="flex items-center justify-center gap-2">
+                    <button
+                      class="text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ดูรายละเอียด">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-yellow-600 hover:text-yellow-900 bg-yellow-50 hover:bg-yellow-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="แก้ไข">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ลบ">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-blue-50 transition-colors duration-200">
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">Pump 2</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span
+                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                    ทำงาน
+                  </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">AUTO</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">1465</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">38.2</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">10/11/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">10/12/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">ปกติ</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <div class="flex items-center justify-center gap-2">
+                    <button
+                      class="text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ดูรายละเอียด">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-yellow-600 hover:text-yellow-900 bg-yellow-50 hover:bg-yellow-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="แก้ไข">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ลบ">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-blue-50 transition-colors duration-200">
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">Pump 3</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span
+                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                    ทำงาน
+                  </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">AUTO</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">1440</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">37.1</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">10/11/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">10/12/2025</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">ปกติ</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <div class="flex items-center justify-center gap-2">
+                    <button
+                      class="text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ดูรายละเอียด">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-yellow-600 hover:text-yellow-900 bg-yellow-50 hover:bg-yellow-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="แก้ไข">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    </button>
+                    <button
+                      class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                      title="ลบ">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </tbody>
+    </div>
+  </div>
+
+  <!-- Maintenance History Table -->
+  <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+    <div class="bg-gradient-to-r from-blue-600 to-cyan-600 px-6 py-4">
+      <h3 class="text-2xl font-bold text-white text-center">
+        ประวัติการซ่อมบำรุง (Maintenance History)
+      </h3>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">วันที่</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">อุปกรณ์</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">ประเภทงาน</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">รายละเอียด</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">ผู้รับผิดชอบ</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">ระยะเวลา (ชม.)
+            </th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">สถานะ</th>
+            <th class="px-6 py-3 text-center text-xs font-medium text-gray-700 uppercase tracking-wider">การจัดการ</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+          <tr class="hover:bg-blue-50 transition-colors duration-200">
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">15/11/2025</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">CT 1</td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span
+                class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
+                PM
+              </span>
+            </td>
+            <td class="px-6 py-4 text-sm text-gray-900">ตรวจสอบและทำความสะอาดพัดลม</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">นาย A</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">2.5</td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span
+                class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                สำเร็จ
+              </span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+              <div class="flex items-center justify-center gap-2">
+                <button
+                  class="text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="ดูรายละเอียด">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="text-yellow-600 hover:text-yellow-900 bg-yellow-50 hover:bg-yellow-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="แก้ไข">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                </button>
+                <button
+                  class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="ลบ">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr class="hover:bg-blue-50 transition-colors duration-200">
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">15/11/2025</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">CT 2</td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span
+                class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
+                PM
+              </span>
+            </td>
+            <td class="px-6 py-4 text-sm text-gray-900">เปลี่ยนตัวกรองน้ำ</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">นาย B</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">1.5</td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span
+                class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                สำเร็จ
+              </span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+              <div class="flex items-center justify-center gap-2">
+                <button
+                  class="text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="ดูรายละเอียด">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="text-yellow-600 hover:text-yellow-900 bg-yellow-50 hover:bg-yellow-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="แก้ไข">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                </button>
+                <button
+                  class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="ลบ">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr class="hover:bg-blue-50 transition-colors duration-200">
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">12/11/2025</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">Pump 1</td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span
+                class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800">
+                CM
+              </span>
+            </td>
+            <td class="px-6 py-4 text-sm text-gray-900">ซ่อมแซมซีลปั๊ม</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">นาย C</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">3.0</td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span
+                class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                สำเร็จ
+              </span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+              <div class="flex items-center justify-center gap-2">
+                <button
+                  class="text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="ดูรายละเอียด">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="text-yellow-600 hover:text-yellow-900 bg-yellow-50 hover:bg-yellow-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="แก้ไข">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                </button>
+                <button
+                  class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="ลบ">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr class="hover:bg-blue-50 transition-colors duration-200">
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">10/11/2025</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">Pump 2</td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span
+                class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
+                PM
+              </span>
+            </td>
+            <td class="px-6 py-4 text-sm text-gray-900">ตรวจสอบมอเตอร์และหล่อลื่นเบียริ่ง</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">นาย A</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">2.0</td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span
+                class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                สำเร็จ
+              </span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+              <div class="flex items-center justify-center gap-2">
+                <button
+                  class="text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="ดูรายละเอียด">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="text-yellow-600 hover:text-yellow-900 bg-yellow-50 hover:bg-yellow-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="แก้ไข">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                </button>
+                <button
+                  class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="ลบ">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr class="hover:bg-blue-50 transition-colors duration-200">
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">08/11/2025</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">CT 4</td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span
+                class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
+                PM
+              </span>
+            </td>
+            <td class="px-6 py-4 text-sm text-gray-900">ทำความสะอาดถังน้ำและตรวจสอบระดับน้ำ</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">นาย D</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">1.8</td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span
+                class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                สำเร็จ
+              </span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+              <div class="flex items-center justify-center gap-2">
+                <button
+                  class="text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="ดูรายละเอียด">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="text-yellow-600 hover:text-yellow-900 bg-yellow-50 hover:bg-yellow-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="แก้ไข">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                </button>
+                <button
+                  class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="ลบ">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr class="hover:bg-blue-50 transition-colors duration-200">
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">05/11/2025</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">Pump 3</td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span
+                class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
+                PM
+              </span>
+            </td>
+            <td class="px-6 py-4 text-sm text-gray-900">ตรวจสอบการทำงานและค่าไฟฟ้า</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">นาย B</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">1.2</td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span
+                class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                สำเร็จ
+              </span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+              <div class="flex items-center justify-center gap-2">
+                <button
+                  class="text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="ดูรายละเอียด">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+                <button
+                  class="text-yellow-600 hover:text-yellow-900 bg-yellow-50 hover:bg-yellow-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="แก้ไข">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                </button>
+                <button
+                  class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                  title="ลบ">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  </div>
+
+  <!-- Description -->
+  <div class="mt-12 text-center">
+    <div class="bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-600 bg-clip-text text-transparent">
+      <p class="text-3xl font-black tracking-wide mb-4">
+        ⚡ Intelligent Cooling Tower Management System ⚡
+      </p>
+    </div>
+    <div class="bg-white/20 backdrop-blur-sm rounded-2xl px-6 py-3 inline-block border border-white/30 shadow-lg">
+      <p class="text-lg font-semibold text-white">
+        🚀 Powered by Advanced AI Technology | Created with ❤️ by TEE | 2025 🚀
+      </p>
+    </div>
+  </div>
+
+  </div>
+
+  <script>
+    // Animation and interactivity
+    setInterval(() => {
+      const fans = document.querySelectorAll('.fan-blades')
+      fans.forEach(fan => {
+        fan.style.transform = `rotate(${Math.random() * 360}deg)`
+      })
+    }, 100)
+
+    // Update time
+    setInterval(() => {
+      const now = new Date()
+      console.log('System running:', now.toLocaleTimeString())
+    }, 1000);
+  </script>
+
+</body>
+
+</html>
